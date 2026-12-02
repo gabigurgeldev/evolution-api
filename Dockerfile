@@ -14,7 +14,7 @@ COPY ./patches ./patches
 COPY ./tsconfig.json ./
 COPY ./tsup.config.ts ./
 
-RUN npm ci --no-audit --no-fund --foreground-scripts
+RUN npm config set fetch-retries 6 && npm config set fetch-retry-mintimeout 20000 && npm config set fetch-retry-maxtimeout 120000 && npm config set maxsockets 4 && (npm ci --no-audit --no-fund --foreground-scripts || (sleep 15 && npm ci --no-audit --no-fund --foreground-scripts))
 
 COPY ./src ./src
 COPY ./public ./public
