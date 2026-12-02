@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24.22.3-alpine AS builder
 
 RUN apk update && \
     apk add --no-cache git ffmpeg wget curl bash openssl
@@ -14,7 +14,7 @@ COPY ./patches ./patches
 COPY ./tsconfig.json ./
 COPY ./tsup.config.ts ./
 
-RUN npm ci --silent
+RUN npm ci --no-audit --no-fund --foreground-scripts
 
 COPY ./src ./src
 COPY ./public ./public
@@ -31,7 +31,7 @@ RUN ./Docker/scripts/generate_database.sh
 
 RUN npm run build
 
-FROM node:24-alpine AS final
+FROM node:24.22.3-alpine AS final
 
 RUN apk update && \
     apk add tzdata ffmpeg bash openssl
